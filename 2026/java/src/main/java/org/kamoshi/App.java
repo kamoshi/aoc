@@ -10,14 +10,14 @@ public class App {
     public static void main(String[] args) {
         String data = null;
 
-        try (var is = App.class.getResourceAsStream("/01")) {
+        try (var is = App.class.getResourceAsStream("/02")) {
             data = new String(Objects.requireNonNull(is).readAllBytes(), StandardCharsets.UTF_8);
         } catch (Exception e) {
             e.printStackTrace();
         }
 
-        var day01 = new Day01(data);
-        System.out.println(day01.solveA());
-        System.out.println(day01.solveB());
+        var day02 = new Day02(data);
+        System.out.println(day02.solveA());
+        System.out.println(day02.solveB());
     }
 }
