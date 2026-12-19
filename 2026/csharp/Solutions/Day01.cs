@@ -16,7 +16,7 @@ class Day01(string Text)
     {
         return Text
             .Trim()
-            .Split("\n")
+            .Split(Environment.NewLine)
             .GroupBy(x => x)
             .ToDictionary(g => g.Key, g => g.Count())
             .ToList()

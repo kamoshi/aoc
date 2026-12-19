@@ -78,7 +78,7 @@ class Day03(string text)
     {
         return text
             .Trim()
-            .Split("\n")
+            .Split(Environment.NewLine)
             .Index()
             .SelectMany(line =>
                 line.Item
