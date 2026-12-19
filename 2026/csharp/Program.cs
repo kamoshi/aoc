@@ -1,7 +1,8 @@
-﻿var text = File.ReadAllText("../.input/01");
-var day01 = new Day01(text);
+﻿var text = File.ReadAllText("../.input/02");
+var day02 = new Day02(text);
 
-var resA = day01.SolveA();
-var resB = day01.SolveB();
+var resA = day02.SolveA();
+Console.WriteLine($"A: {resA}");
 
-Console.WriteLine($"A: {resA} \nB: {resB}");
+var resB = day02.SolveB();
+Console.WriteLine($"B: {resB}");
