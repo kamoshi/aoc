@@ -7,5 +7,5 @@ var day = new Day03(text);
 var resA = day.SolveA();
 Console.WriteLine($"A: {resA}");
 
-// var resB = day.SolveB();
-// Console.WriteLine($"B: {resB}");
+var resB = day.SolveB();
+Console.WriteLine($"B: {resB}");
