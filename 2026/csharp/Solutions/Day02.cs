@@ -1,3 +1,5 @@
+namespace AoC.Solutions;
+
 enum Color : ushort
 {
     Red = 0,

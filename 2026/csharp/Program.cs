@@ -1,8 +1,11 @@
-﻿var text = File.ReadAllText("../.input/02");
-var day02 = new Day02(text);
+﻿using AoC.Solutions;
 
-var resA = day02.SolveA();
+var text = File.ReadAllText("../.input/03");
+
+var day = new Day03(text);
+
+var resA = day.SolveA();
 Console.WriteLine($"A: {resA}");
 
-var resB = day02.SolveB();
-Console.WriteLine($"B: {resB}");
+// var resB = day.SolveB();
+// Console.WriteLine($"B: {resB}");

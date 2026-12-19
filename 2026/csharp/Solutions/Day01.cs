@@ -1,3 +1,5 @@
+namespace AoC.Solutions;
+
 class Day01(string Text)
 {
     public int SolveA()
