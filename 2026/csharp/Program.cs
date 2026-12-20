@@ -1,11 +1,7 @@
-﻿using AoC.Solutions;
+﻿using AoC.Generated;
 
-var text = File.ReadAllText("../.input/03");
+var factory = new SolutionFactory();
+var solution = factory.Create(1);
 
-var day = new Day03(text);
-
-var resA = day.SolveA();
-Console.WriteLine($"A: {resA}");
-
-var resB = day.SolveB();
-Console.WriteLine($"B: {resB}");
+Console.WriteLine(solution.SolveA());
+Console.WriteLine(solution.SolveB());

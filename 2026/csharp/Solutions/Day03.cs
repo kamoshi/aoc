@@ -2,7 +2,7 @@ namespace AoC.Solutions;
 
 readonly record struct Point(int Row, int Col)
 {
-    public bool FormsSquare(int length, in HashSet<Point> set)
+    public bool FormsSquare(int length, HashSet<Point> set)
     {
         var right = new Point(this.Row, this.Col + length);
         if (!set.Contains(right))
@@ -16,7 +16,7 @@ readonly record struct Point(int Row, int Col)
         return set.Contains(across);
     }
 
-    public int FormsSquareRotated(Point other, in HashSet<Point> set)
+    public int FormsSquareRotated(Point other, HashSet<Point> set)
     {
         var dr = other.Row - Row;
         var dc = other.Col - Col;
@@ -40,6 +40,7 @@ readonly record struct Point(int Row, int Col)
     }
 }
 
+[Solution(3)]
 class Day03(string text)
 {
     public int SolveA()

@@ -1,6 +1,7 @@
 namespace AoC.Solutions;
 
-class Day01(string Text)
+[Solution(1)]
+class Day01(string text)
 {
     public int SolveA()
     {
@@ -14,7 +15,7 @@ class Day01(string Text)
 
     private int Solve(Comparer<int> comparer)
     {
-        return Text
+        return text
             .Trim()
             .Split(Environment.NewLine)
             .GroupBy(x => x)

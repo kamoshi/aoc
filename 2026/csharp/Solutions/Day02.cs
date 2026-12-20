@@ -34,6 +34,7 @@ static class CharExt
     }
 }
 
+[Solution(2)]
 class Day02(string Text)
 {
     public int SolveA()
