@@ -9,6 +9,9 @@
 
   <ItemGroup>
     <Compile Remove="AoC.Generators/**/*.cs" />
+    <Compile Remove="AoC.Tests/**/*.cs" />
+    <InternalsVisibleTo Include="AoC.Tests" />
+
     <ProjectReference Include="./AoC.Generators/AoC.Generators.csproj"
         OutputItemType="Analyzer"
         ReferenceOutputAssembly="false" />
