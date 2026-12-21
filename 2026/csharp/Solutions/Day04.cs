@@ -34,17 +34,21 @@ class Day04(string text)
 
     static int FindMinRepetition(Color[] colors)
     {
-        for (int size = 1; size < colors.Length; size++)
+        Span<ushort> slots = stackalloc ushort[colors.Length];
+
+        for (int size = 1; size <= colors.Length; size++)
         {
+            slots.Clear();
             var valid = true;
 
-            for (int i = 0; i < size; i++)
+            for (int i = 0; i < colors.Length; i++)
             {
-                var combined = colors
-                    .Where((_, index) => index % size == i)
-                    .Aggregate(Color.Unknown, (a, b) => a | b);
+                slots[i % size] |= (ushort)colors[i];
+            }
 
-                if (BitOperations.PopCount((uint)combined) > 1)
+            foreach (var slot in slots[..size])
+            {
+                if (BitOperations.PopCount(slot) > 1)
                 {
                     valid = false;
                     break;
