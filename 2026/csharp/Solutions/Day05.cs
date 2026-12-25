@@ -43,53 +43,9 @@ class Day05(string text)
         }
     }
 
-    class Parser
-    {
-        private static bool Number(string s, out int num) => int.TryParse(s, CultureInfo.InvariantCulture, out num);
-
-        public static Node Parse(string input)
-        {
-            input = input.Trim();
-
-            if (input == "oct")
-                return new Node.Oct();
-
-            if (input == "bksp")
-                return new Node.Bksp();
-
-            if (input.StartsWith('*') && Number(input[1..], out var mul))
-                return new Node.Mul(mul);
-
-            if (input.StartsWith('/') && Number(input[1..], out var div))
-                return new Node.Div(div);
-
-            var arrow = input.IndexOf("->");
-            if (arrow >= 0)
-            {
-                var a = input[..arrow];
-                var b = input[(arrow + 2)..];
-
-                if (char.TryParse(a, out var aChar) && char.TryParse(b, out var bChar))
-                    return new Node.Replace(aChar, bChar);
-            }
-
-            if (Number(input, out var res))
-            {
-                return new Node.Append(res);
-            }
-
-            throw new FormatException($"Invalid node: {input}");
-        }
-    }
-
     public int SolveA()
     {
-        var nodes = text
-            .Trim()
-            .Split(' ')
-            .Select(item => Parser.Parse(item[1..^1]))
-            .ToList();
-
+        var nodes = ParseNodes();
         var set = new HashSet<int> { 0 };
 
         void Search(int value, int depth)
@@ -114,12 +70,7 @@ class Day05(string text)
 
     public int SolveB()
     {
-        var nodes = text
-            .Trim()
-            .Split(' ')
-            .Select(item => Parser.Parse(item[1..^1]))
-            .ToList();
-
+        var nodes = ParseNodes();
         var visited = new HashSet<int>();
 
         void Search(int value, int depth)
@@ -140,5 +91,56 @@ class Day05(string text)
         Search(0, 0);
 
         return visited.Sum();
+    }
+
+    private List<Node> ParseNodes()
+    {
+        return text
+            .Trim()
+            .Split(' ')
+            .Select(item => ParseNode(item[1..^1]))
+            .ToList();
+    }
+
+    private static bool ParseInt(string s, out int number) =>
+        int.TryParse(s, CultureInfo.InvariantCulture, out number);
+
+
+    private static bool ParseChar(string s, out char character) =>
+        char.TryParse(s, out character);
+
+
+    private static Node ParseNode(string input)
+    {
+        input = input.Trim();
+
+        if (input == "oct")
+            return new Node.Oct();
+
+        if (input == "bksp")
+            return new Node.Bksp();
+
+        if (input.StartsWith('*') && ParseInt(input[1..], out var mul))
+            return new Node.Mul(mul);
+
+        if (input.StartsWith('/') && ParseInt(input[1..], out var div))
+            return new Node.Div(div);
+
+        var arrow = input.IndexOf("->");
+        if (arrow >= 0)
+        {
+            var a = input[..arrow];
+            var b = input[(arrow + 2)..];
+
+            if (ParseChar(a, out var aa) && ParseChar(b, out var bb))
+                return new Node.Replace(aa, bb);
+        }
+
+        if (ParseInt(input, out var res))
+        {
+            return new Node.Append(res);
+        }
+
+        throw new FormatException($"Invalid node: {input}");
     }
 }
